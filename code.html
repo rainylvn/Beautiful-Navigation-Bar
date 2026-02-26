@@ -1,0 +1,156 @@
+<!-- Paste this whole block into a WordPress Custom HTML block (or post editor that allows HTML) -->
+<div class="wp-pillnav" id="wpPillNav">
+  <a class="wp-pillnav__item is-active" href="https://trickbd.com/author/s8n" data-label="Home" aria-label="Home">
+    <!-- Home icon (inline SVG) -->
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3.2 3 11v10a1 1 0 0 0 1 1h6v-7h4v7h6a1 1 0 0 0 1-1V11l-9-7.8Z"/>
+    </svg>
+  </a>
+
+  <a class="wp-pillnav__item" href="https://ecobd24.com" data-label="Blog" aria-label="Blog">
+    <!-- RSS icon -->
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M6 19a2 2 0 1 0 0 .01V19Z"/>
+      <path d="M4 4v3a13 13 0 0 1 13 13h3C20 11.2 12.8 4 4 4Z"/>
+      <path d="M4 10v3a7 7 0 0 1 7 7h3c0-5.5-4.5-10-10-10Z"/>
+    </svg>
+    <span class="wp-pillnav__text">BLOG</span>
+  </a>
+
+  <a class="wp-pillnav__item" href="#code" data-label="Code" aria-label="Code">
+    <!-- Code icon -->
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M8.2 16.6 3.6 12l4.6-4.6L6.8 6 1 11.8a.3.3 0 0 0 0 .4L6.8 18l1.4-1.4Zm7.6 0L20.4 12l-4.6-4.6L17.2 6 23 11.8a.3.3 0 0 1 0 .4L17.2 18l-1.4-1.4ZM10.1 20 14 4h-2l-3.9 16h2Z"/>
+    </svg>
+  </a>
+
+  <a class="wp-pillnav__item" href="#html" data-label="HTML" aria-label="HTML">
+    <!-- HTML5-like shield icon (simple) -->
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 3h16l-1.5 17.2L12 22 5.5 20.2 4 3Zm13.1 5H6.9l.2 2h9.8l-.4 5-4.5 1.3-4.5-1.3-.3-3H5.5l.5 5.5L12 19.2l6-1.7.9-9.5Z"/>
+    </svg>
+  </a>
+
+  <a class="wp-pillnav__item" href="#stats" data-label="Stats" aria-label="Stats">
+    <!-- Bar chart icon -->
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 20h16v2H2V2h2v18Zm3-2V9h3v9H7Zm5 0V5h3v13h-3Zm5 0v-7h3v7h-3Z"/>
+    </svg>
+  </a>
+</div>
+
+<style>
+  /* Scoped styles so it won't clash with theme */
+  .wp-pillnav{
+    --pill-h: 64px;
+    --pill-gap: 10px;
+    --pill-bg: linear-gradient(180deg,#ff3c3c 0%, #e81414 100%);
+    --pill-bg-soft: linear-gradient(180deg,#ff6a6a 0%, #ff2b2b 100%);
+    --pill-border: rgba(0,0,0,.18);
+    --pill-shadow: 0 8px 18px rgba(0,0,0,.18);
+    --item-bg: rgba(255,255,255,.12);
+    --item-bg-hover: rgba(255,255,255,.18);
+    --item-bg-active: rgba(0,0,0,.14);
+    --icon: rgba(255,255,255,.95);
+    --text: rgba(255,255,255,.95);
+
+    display:flex;
+    align-items:center;
+    gap: var(--pill-gap);
+    padding: 10px;
+
+    height: var(--pill-h);
+    width: min(860px, 100%);
+    margin: 10px auto;
+
+    background: var(--pill-bg);
+    border-radius: 999px;
+    border: 3px solid var(--pill-border);
+    box-shadow: var(--pill-shadow);
+
+    overflow:hidden;
+  }
+
+  .wp-pillnav__item{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+
+    height: calc(var(--pill-h) - 20px);
+    padding: 0 18px;
+
+    border-radius: 999px;
+    background: var(--item-bg);
+    border: 2px solid rgba(0,0,0,.16);
+
+    text-decoration:none;
+    user-select:none;
+
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+  }
+
+  .wp-pillnav__item svg{
+    width: 22px;
+    height: 22px;
+    fill: var(--icon);
+    flex: 0 0 auto;
+  }
+
+  .wp-pillnav__text{
+    font: 700 16px/1.1 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    letter-spacing: .08em;
+    color: var(--text);
+  }
+
+  .wp-pillnav__item:hover{
+    background: var(--item-bg-hover);
+    transform: translateY(-1px);
+  }
+
+  .wp-pillnav__item:focus{
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.25);
+  }
+
+  .wp-pillnav__item.is-active{
+    background: var(--item-bg-active);
+  }
+
+  /* Make the first (home) icon-only pill round like the screenshot */
+  .wp-pillnav__item[aria-label="Home"]{
+    width: calc(var(--pill-h) - 20px);
+    padding: 0;
+  }
+
+  /* Responsive: hide labels on small screens */
+  @media (max-width: 520px){
+    .wp-pillnav{ --pill-h: 58px; }
+    .wp-pillnav__text{ display:none; }
+    .wp-pillnav__item{ padding: 0 14px; }
+  }
+</style>
+
+<script>
+  // Inline JS: sets the active pill on click (and still lets links work)
+  (function(){
+    var nav = document.getElementById('wpPillNav');
+    if(!nav) return;
+
+    // If the theme re-renders blocks, avoid double-binding.
+    if(nav.dataset.bound === '1') return;
+    nav.dataset.bound = '1';
+
+    nav.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('.wp-pillnav__item');
+      if(!a || !nav.contains(a)) return;
+
+      // active state
+      nav.querySelectorAll('.wp-pillnav__item').forEach(function(el){
+        el.classList.remove('is-active');
+      });
+      a.classList.add('is-active');
+    });
+  })();
+</script>
